@@ -1,0 +1,88 @@
+[size=6][b]Sandbox Mode[/b][/size]
+[size=4][i]A goof-around save type for Gamble With Your Friends — unlimited cash, all floors unlocked, 1-hour days.[/i][/size]
+
+A BepInEx 5 mod that adds a per-save Sandbox Mode toggle to the new-save dialog. Sandbox saves start with a trillion dollars, every floor unlocked from day one, an hour-long day timer, and a pinned quota so casino bet ranges stay stable. Existing/normal saves are completely untouched.
+
+[line]
+
+[size=5][b]Features[/b][/size]
+[list]
+[*][b]Per-save toggle.[/b] Click an empty save slot and pick [b]Normal[/b] or [b]Sandbox[/b]. Your choice is stored in a sidecar marker file; vanilla saves play exactly like vanilla.
+[*][b]$1,000,000,000,000.[/b] Starting money for sandbox saves.
+[*][b]All floors unlocked.[/b] Every elevator button works from day one.
+[*][b]1-hour day timer.[/b] Up from the vanilla 5 minutes.
+[*][b]Pinned quota for stable bet scaling.[/b] Casino-game [i]MinBet[/i] / [i]MaxBet[/i] are derived from currentQuota — pinning it keeps your bet ranges from drifting across days. Configurable via the BepInEx config.
+[*][b]On-screen [b]SANDBOX MODE[/b] badge[/b] in the top-left while you're roaming the house or casino, so it's always clear you're not on a real run.
+[/list]
+
+[line]
+
+[size=5][b]Requirements[/b][/size]
+[list]
+[*][b]Gamble With Your Friends[/b] (Steam, Windows)
+[*][url=https://github.com/BepInEx/BepInEx/releases][b]BepInEx 5.4.23.5[/b][/url] or newer 5.x, Win x64 build
+[/list]
+
+[line]
+
+[size=5][b]Installation[/b][/size]
+
+[size=4][b]Step 1 — install BepInEx 5[/b][/size]
+[list=1]
+[*]Download [b]BepInEx_win_x64_5.4.23.5.zip[/b] from the [url=https://github.com/BepInEx/BepInEx/releases]official releases page[/url].
+[*]In Steam, right-click [i]Gamble With Your Friends[/i] → Manage → Browse local files. Extract the BepInEx zip directly into that folder. After extraction, you should see a [b]BepInEx/[/b] directory and [b]winhttp.dll[/b] sitting next to [b]Gamble With Your Friends.exe[/b].
+[*]Launch the game once from Steam. Wait for the main menu, then quit. This generates [b]BepInEx/config/[/b] and confirms BepInEx loaded.
+[/list]
+
+[size=4][b]Step 2 — install Sandbox Mode[/b][/size]
+[list=1]
+[*]Download [b]SandboxMode-x.y.z.zip[/b] from the Files tab of this page.
+[*]Extract it directly into your game folder. The zip's internal layout matches BepInEx, so the DLL lands in [b]BepInEx/plugins/SandboxMode/[/b] automatically.
+[*]Launch the game. Check [b]BepInEx/LogOutput.log[/b] for [b]Harmony patches applied: 6/6[/b].
+[/list]
+
+[size=4][b]Step 3 — create a sandbox save[/b][/size]
+From the save-slot menu, click an empty slot. The dialog will ask [b]Normal[/b] or [b]Sandbox[/b]. Pick [b]Sandbox[/b]. Once you're in the casino, the gold [b]SANDBOX MODE[/b] badge appears top-left and you'll have a trillion dollars to spend.
+
+[line]
+
+[size=5][b]Multiplayer note[/b][/size]
+Sandbox status is determined by the [b]host's[/b] save. The gameplay effects — starting money, all floors unlocked, hour-long days, pinned quota — replicate to every connected client automatically via Mirror, so clients don't need the mod for the run to play out as a sandbox. The on-screen [b]SANDBOX MODE[/b] badge and the local "remaining time" UI text are host-side. For visual parity, install the mod on every player's machine.
+
+[line]
+
+[size=5][b]Configuration[/b][/size]
+After your first launch, edit [b]<game>/BepInEx/config/com.saltedbyte.sandboxmode.cfg[/b]:
+
+[code]
+[Sandbox]
+BetQuota = 5000
+[/code]
+
+[b]BetQuota[/b] is the effective [i]currentQuota[/i] value used by casino-game [i]MinBet[/i] / [i]MaxBet[/i] formulas while a sandbox save is loaded. Higher = bigger bet ranges. 5000 is a starting guess for late-game stakes; tune to taste.
+
+[line]
+
+[size=5][b]Troubleshooting[/b][/size]
+[list]
+[*][b]Log doesn't show 6/6 patches[/b] — BepInEx didn't load, or a game update renamed something. Check [b]LogOutput.log[/b] for [b]FAILED to patch[/b] lines.
+[*][b]New-save dialog appears but creates a normal save anyway[/b] — paste your [b]LogOutput.log[/b].
+[*][b]Sandbox badge doesn't appear[/b] — you're either on a non-host client, on a loading screen, or in a cutscene. The badge only renders on the host while in [i]HomeScene[/i] or [i]CasinoScene[/i].
+[*][b]Day timer shows wrong remaining time on a client[/b] — expected; the day still ends at the right moment because the host enforces it. A future release may broadcast the duration to clients.
+[*][b]Sandbox save made by mistake[/b] — just delete it from the save-slot menu; the marker file is cleaned up automatically.
+[/list]
+
+For anything else, attach [b]LogOutput.log[/b] in your bug report.
+
+[line]
+
+[size=5][b]Compatibility[/b][/size]
+Should work alongside any other BepInEx 5 plugin that doesn't also patch [i]LocalSaveManager[/i], [i]SaveManager.LoadGame[/i], [i]GameManager.OnAwake[/i], [i]GameSettings.GetQuota[/i], or [i]SaveSlotUI.OnSlotClicked[/i]. No known conflicts at release.
+
+[line]
+
+[size=5][b]Credits[/b][/size]
+[list]
+[*]Built on [url=https://github.com/BepInEx/BepInEx]BepInEx[/url] and [url=https://github.com/BepInEx/HarmonyX]HarmonyX[/url]
+[*]Decompilation done with [url=https://github.com/icsharpcode/ILSpy]ILSpy[/url]
+[/list]

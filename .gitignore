@@ -1,0 +1,11 @@
+bin/
+obj/
+*.user
+.vs/
+
+# Release zips — uploaded as GitHub Release assets, not tracked in git
+dist/
+
+# OS junk
+Thumbs.db
+desktop.ini
